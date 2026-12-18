@@ -200,9 +200,88 @@
   }
   .foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
   .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
+  /* Entry Confirmation Gate */
+  #site-content.gate-locked { display: none; }
+  #entry-gate {
+    min-height: 100vh; width: 100%;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px; background: var(--bg);
+  }
+  .gate-card {
+    width: 100%; max-width: 672px;
+    border-radius: 16px; border: 1px solid rgba(45, 212, 191, 0.42);
+    background: rgba(15, 23, 42, 0.96); padding: 28px 26px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .gate-head {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .gate-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 36px; width: 36px; border-radius: 9px; font-size: 12px; font-weight: 800;
+    background: linear-gradient(135deg, var(--accent-strong), var(--cyan));
+    color: #04131c;
+  }
+  .gate-title {
+    margin: 0; font-size: 20px; font-weight: 800; color: #ffffff; letter-spacing: -0.01em;
+  }
+  .gate-ai-box {
+    border-radius: 12px; border: 1px solid rgba(34, 211, 238, 0.5);
+    background: linear-gradient(90deg, rgba(30, 27, 75, 0.92), rgba(15, 23, 42, 0.92), rgba(8, 51, 68, 0.88));
+    padding: 16px 18px; text-align: center;
+    font-size: 17px; font-weight: 800; line-height: 1.6; color: #ffffff;
+  }
+  .gate-ai-box span { color: #67e8f9; }
+  .gate-policy-box {
+    border-radius: 12px; border: 1px solid rgba(51, 65, 85, 0.85);
+    background: rgba(2, 6, 23, 0.78); padding: 16px 18px;
+    font-size: 14.5px; line-height: 1.75; color: #e2e8f0;
+  }
+  .gate-policy-box p { margin: 0 0 10px; }
+  .gate-policy-box p:last-child { margin-bottom: 0; }
+  .gate-policy-sub { color: #cbd5e1; }
+  .gate-confirm-btn {
+    width: 100%; border: none; border-radius: 12px;
+    background: linear-gradient(90deg, var(--accent-strong), var(--cyan));
+    padding: 15px 20px; font-size: 16px; font-weight: 800; color: #04131c;
+    cursor: pointer; box-shadow: 0 10px 26px rgba(20, 184, 166, 0.28);
+    transition: opacity .15s, transform .1s;
+  }
+  .gate-confirm-btn:hover { opacity: 0.93; }
+  .gate-confirm-btn:active { transform: scale(0.99); }
 </style>
 </head>
 <body id="top">
+<!-- Entry Confirmation Gate (ボタンを押下するまで本編ページを非表示) -->
+<div id="entry-gate" role="dialog" aria-modal="true" aria-labelledby="entry-gate-title">
+  <div class="gate-card">
+    <div class="gate-head">
+      <span class="gate-badge">WC</span>
+      <h1 id="entry-gate-title" class="gate-title">WebController.BveEX v1.0.0 公開ページ</h1>
+    </div>
+
+    <div class="gate-ai-box">
+      このページと公開中のプラグインは全て<span>Gemini4Neon(Task)</span>が作成しました
+    </div>
+
+    <div class="gate-policy-box">
+      <p>このプラグインは、車両・路線データ、BVE本体の全てのファイルに対して改変を行いません。</p>
+      <p>
+        また、バックグラウンドで、データを外部に無線送信する事はありません<br>
+        <span class="gate-policy-sub">(ただし、有線接続時の連動に必要な情報だけは、お使いのPCに接続された外部端末と送受信します。<br>
+        外部端末からお使いのPC以外の場所にデータを送信する事はありません)。</span>
+      </p>
+    </div>
+
+    <button type="button" id="entry-gate-confirm-btn" class="gate-confirm-btn">
+      上記内容を確認した
+    </button>
+  </div>
+</div>
+
+<div id="site-content" class="gate-locked">
+
 
 <header class="nav">
   <div class="wrap nav-inner">
@@ -587,6 +666,23 @@
       });
     })(copyBtns[c]);
   }
+})();
+</script>
+</div>
+
+<script>
+(function () {
+  var gate = document.getElementById("entry-gate");
+  var content = document.getElementById("site-content");
+  var btn = document.getElementById("entry-gate-confirm-btn");
+  if (!gate || !content || !btn) return;
+  btn.addEventListener("click", function () {
+    gate.style.display = "none";
+    gate.setAttribute("aria-hidden", "true");
+    content.classList.remove("gate-locked");
+    content.style.display = "";
+    window.scrollTo(0, 0);
+  });
 })();
 </script>
 </body>
