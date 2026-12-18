@@ -58,9 +58,22 @@
     background: rgba(45, 212, 191, 0.12); border: 1px solid var(--border-accent);
     padding: 2px 9px; border-radius: 999px;
   }
-  .nav-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13.5px; }
+  .nav-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 13.5px; }
   .nav-links a { color: var(--muted); font-weight: 500; }
   .nav-links a:hover { color: #f8fafc; text-decoration: none; }
+  .nav-links a.nav-home {
+    color: var(--accent);
+    background: rgba(45, 212, 191, 0.1);
+    border: 1px solid var(--border-accent);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .nav-links a.nav-home:hover {
+    background: rgba(45, 212, 191, 0.2);
+    color: #f8fafc;
+  }
 
   /* Hero */
   .hero { padding: 52px 0 36px; }
@@ -298,6 +311,7 @@
       <a href="#changelog">更新履歴</a>
       <a href="#download">ダウンロード</a>
       <a href="#guidelines">利用規約</a>
+      <a href="https://lastnumber404.github.io/home/" class="nav-home">ホームに戻る</a>
     </nav>
   </div>
 </header>
@@ -595,6 +609,7 @@
     <div>WebController.BveEX v1.0.0 — Copyright &copy; 2026 LastNumber404</div>
     <div class="foot-links">
       <span>更新: 2026年12月18日 (JST)</span>
+      <a href="https://lastnumber404.github.io/home/">ホームに戻る</a>
       <a href="#guidelines">不具合報告・利用規約</a>
       <a href="#top">ページ上部へ</a>
     </div>
