@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "downloadUrl": "https://lastnumber404.github.io/WebController.BveEX/",
-  "notes": "WebController.BveEX v1.0.0 初回リリース（USB有線接続専用・自動adb reverse・車両ノッチ自動判定・全ボタン設定対応）。",
-  "releasedAt": "2026-12-18"
+  "notes": "UnicornWindowView （8765〜8768）とのポート競合を回避するため、標準ポートを 8770（退避候補 8771/8772/18770/28770/38770）へ変更しました。",
+  "releasedAt": "2026-12-19"
 }
